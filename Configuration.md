@@ -1,19 +1,97 @@
-# Android App  
-  
 Configuring your android application in order to be detected by the AndroidDBvieweR.  
-Add following dependencies to your app's `build.gradle` file
   
-### Set gradle dependency from repository,  
+## Step 1  
+
+Add following dependencies to your app's `build.gradle` file.  
+  
+**Set gradle dependency from repository,**  
   
     dependencies {
         compile 'com.clough.android.androiddbviewer:androiddbviewer:1.0.0'
     }  
   
-### or, add as a java library  
+**or, add as a java library**  
   
-  Download androiddbviewer.jar file from (here)[https://github.com/thedathoudarya/AndroidDBvieweR/tree/master/download/android-lib] and place it in your project's `lib` folder  
+  Download androiddbviewer.jar file from [here](https://github.com/thedathoudarya/AndroidDBvieweR/tree/master/download/android-lib) and place it in your project's `lib` folder  
 
     dependencies {
         compile files ('lib/androiddbviewer.jar')
     }  
+
+Build your project.
+  
+## Step 2  
+  
+After adding dependencies and building your project, you need to bind your application's `SQLiteOpenHelper` to AndroidDBvieweR. Following code shows the simplest way of creating a custom `SQLiteOpenHelper`. You can use one of your own custom `SQLiteOpenHelper`.  (This custom class going to be needed in **step 3**)
+  
+    public class DatabaseHelper extends SQLiteOpenHelper {
+        public DatabaseHelper(Context context) {
+            super(context, "test_db", null, 1);
+        }
+    
+        @Override
+        public void onCreate(SQLiteDatabase db) {
+            // create tables
+        }
+    
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            // drop, alter tables
+        }
+    }  
+  
+## Step 3  
+  
+Now you need to create a custom `Application` class. Use `ADBVApplication` (a sub class of the android `Application` class) instead of the android `Application`.
+  
+    public class CustomApplication extends ADBVApplication {
+        
+        @Override
+        public SQLiteOpenHelper getDataBase() {
+            return new DatabaseHelper(getApplicationContext());
+        }
+        
+    }  
+  
+Override the abstract method `getDatabase()` so that you can return an instance of your own custom `SQLiteOpenHelper`.  
+  
+## Step 4  
+  
+Add `INTERNET` permission to your project's `AndroidManifest.xml` file.  And also add your custom `Application` class name as the value for the `name` attribute in `<application></application>` tag. The final code should look like this.  
+  
+    <?xml version="1.0" encoding="utf-8"?>
+    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="com.clough.android.adbvtestapp">
+    
+        <uses-permission android:name="android.permission.INTERNET" />
+    
+        <application
+            android:name=".CustomApplication"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme">
+            <activity android:name=".MainActivity">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+    
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity>
+        </application>
+    
+    </manifest>  
+  
+## That's all for configuring the android application!  
+  
+You can download **AndroidDBvieweR.jar** file (desktop application) from [here](https://github.com/thedathoudarya/AndroidDBvieweR/tree/master/download/desktop-application). 
+
+## Plug & Play
+
+* Connect your device to computer
+* Start **AndroidDBvieweR** desktop application 
+* Launch your app (from device/emulator)
+  
+## FYI  
+  
+If you are a windows user and have trouble making debugger bridge between your device and PC, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between the PC and android devices.
   
