@@ -1,1 +1,2 @@
-test![Application](https://github.com/thedathoudarya/AndroidDBvieweR/blob/master/images/application.png)
+# 1. ![Waiting for device dialog](https://github.com/thedathoudarya/AndroidDBvieweR/blob/master/images/1.png)  
+  
