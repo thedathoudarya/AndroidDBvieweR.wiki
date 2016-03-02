@@ -1,3 +1,8 @@
 ## Welcome to the AndroidDBvieweR wiki!  
   
-Simply, AndroidDBvieweR is a desktop application which helps users to view the sqlite database of an android application. 
+Simply, AndroidDBvieweR is a desktop application which helps users to view the sqlite database of an android app. When it's come to viewing the sqlite database of an android app, there are so many applications out there to accomplish that task. But unlike most of those applications, there are two main key features in **AndroidDBvieweR**, which makes your life is lot easier.  
+  
+* **"ROOT" NOT NEEDED** - ROOTED android device allows users to view the database of any app installed in that device. Unfortunately, android is not allowing this option for UNROOTED devices. This is the very reason why the AndroidDBvieweR is developed in the first place. AndroidDBvieweR addresses only the apps which are configured for AndroidDBvieweR to be detected. Means, AndroidDBvieweR will not access the databases of certain apps, like downloaded and installed from [PlayStore](https://play.google.com/store), unless it is an app includes the configurations for AndroidDBvieweR.  
+
+* **NO DATABASE FILE IMPORTING** - After configuring a sqlite database for an android app (Using `SQLiteOpenHelper`) and when that database is being first accessed, app creates a file and saves the database content in it. Most of android database viewing applications asks user to import this file to view the database. So, changes being made to the database will save in the file that being imported and user will have to replace the app's database file from that imported file. AndroidDBvieweR has solved this problem so that changes made by the user are directly applying to the app's database.
+
