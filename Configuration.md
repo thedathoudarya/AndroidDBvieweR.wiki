@@ -90,7 +90,12 @@ You can download **AndroidDBvieweR.jar** file (desktop application) from [here](
 * Connect your device to computer
 * Start **AndroidDBvieweR** desktop application 
 * Launch your app (from device/emulator)
-  
+
+## Make sure,
+
+* You have enabled the **usb debugging** option of the device and,
+* JAVA version of the computer is equal or higher that 1.6
+    
 ## FYI  
   
 If you are a windows user and have trouble making debugger bridge between your device and PC, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between the PC and android devices.
