@@ -5,25 +5,25 @@ Configuring your android application in order to be detected by the AndroidDBvie
 Add following dependencies to your app's `build.gradle` file.  
   
 **Set gradle dependency from repository,**  
-  
+```GRADLE  
     dependencies {
         compile 'com.clough.android.androiddbviewer:androiddbviewer:1.0.0'
     }  
-  
+```
 **or, add as a java library**  
   
   Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154949/android-lib.zip) to download **androiddbviewer.jar** file and place it in your project's `lib` folder.   
-
+```GRADLE
     dependencies {
         compile files ('lib/androiddbviewer.jar')
     }  
-
+```
 Build your project.
   
 ## Step 2  
   
 After adding dependencies and building your project, you need to bind your application's `SQLiteOpenHelper` to AndroidDBvieweR. Following code shows the simplest way of creating a custom `SQLiteOpenHelper`. You can use one of your own custom `SQLiteOpenHelper`.  (This custom class going to be needed in **step 3**)
-  
+```JAVA
     public class DatabaseHelper extends SQLiteOpenHelper {
         public DatabaseHelper(Context context) {
             super(context, "test_db", null, 1);
@@ -39,11 +39,11 @@ After adding dependencies and building your project, you need to bind your appli
             // drop, alter tables
         }
     }  
-  
+```
 ## Step 3  
   
 Now you need to create a custom `Application` class. Use `ADBVApplication` (a sub class of the android `Application` class) instead of the android `Application`.
-  
+```JAVA
     public class CustomApplication extends ADBVApplication {
         
         @Override
@@ -52,13 +52,13 @@ Now you need to create a custom `Application` class. Use `ADBVApplication` (a su
         }
         
     }  
-  
+```
 Override the abstract method `getDatabase()` so that you can return an instance of your own custom `SQLiteOpenHelper`.  
   
 ## Step 4  
   
 Add `INTERNET` permission to your project's `AndroidManifest.xml` file.  And also add your custom `Application` class name as the value for the `name` attribute in `<application></application>` tag. The final code should look like this.  
-  
+```XML
     <?xml version="1.0" encoding="utf-8"?>
     <manifest xmlns:android="http://schemas.android.com/apk/res/android"
         package="com.clough.android.adbvtestapp">
@@ -80,7 +80,7 @@ Add `INTERNET` permission to your project's `AndroidManifest.xml` file.  And als
         </application>
     
     </manifest>  
-  
+```
 ## That's all for configuring the android application!  
   
 Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154943/desktop-application.zip) to download **AndroidDBvieweR.jar** desktop application.
