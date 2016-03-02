@@ -10,5 +10,10 @@ AndroidDBvieweR can create, update, drop and view database tables. Also, can exe
   
 ### Mechanism  
   
-AndroidDBvieweR connects with an app via socket connection. Android debugger bridge (adb) supports establish the socket connection between the AndroidDBvieweR and android app. Once a socket connection is established, AndroidDBvieweR and android app communicates with each other continuously through background processes.  
-
+AndroidDBvieweR connects with an app(configured) via socket connection. Android debugger bridge (adb) used to establish the socket connection between the AndroidDBvieweR and android app. Once a socket connection is established, AndroidDBvieweR and android app communicates with each other continuously through background processes.  
+  
+### Third party libraries  
+  
+* [Wagu](https://github.com/thedathoudarya/WAGU-data-in-table-view) - Used to arrange result-data in tabular format
+* [org.json](http://mvnrepository.com/artifact/org.json/json/20140107) - Used to communicate between AndroidDBvieweR and android app, in JSON format
+* [JTattoo](http://www.jtattoo.net/) - Used to set aluminium look and feel for the AndroidDBvieweR  
