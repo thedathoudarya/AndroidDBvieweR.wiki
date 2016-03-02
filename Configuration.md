@@ -12,7 +12,7 @@ Add following dependencies to your app's `build.gradle` file.
   
 **or, add as a java library**  
   
-  Download androiddbviewer.jar file from [here](https://github.com/thedathoudarya/AndroidDBvieweR/tree/master/download/android-lib) and place it in your project's `lib` folder  
+  Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154949/android-lib.zip) to download **androiddbviewer.jar** file and place it in your project's `lib` folder.   
 
     dependencies {
         compile files ('lib/androiddbviewer.jar')
@@ -83,7 +83,7 @@ Add `INTERNET` permission to your project's `AndroidManifest.xml` file.  And als
   
 ## That's all for configuring the android application!  
   
-You can download **AndroidDBvieweR.jar** file (desktop application) from [here](https://github.com/thedathoudarya/AndroidDBvieweR/tree/master/download/desktop-application). 
+Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154943/desktop-application.zip) to download **AndroidDBvieweR.jar** desktop application.
 
 ## Plug & Play
 
