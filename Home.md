@@ -6,7 +6,7 @@ Simply, AndroidDBvieweR is a desktop application which helps users to view the s
 
 * **NO NEED TO IMPORT DATABASE FILE** - After configuring a sqlite database for an android app (Using `SQLiteOpenHelper`) and when that database is being first accessed, app creates a file and saves the database content in it. Most of android database viewing applications asks user to import this file to the application in order to view the database. So, changes being made to the database will save in the file that being imported and user will have to replace the app's database file from that imported file. AndroidDBvieweR has solved this problem so that changes made by the user are directly applying to the app's database.
 
-AndroidDBvieweR can create, update, drop and view database tables. Also, can execute custom queries and re-use them from the history.  
+AndroidDBvieweR can create, update, drop and view database tables. Also, can execute custom queries and re-use them from the history. Can run in all major platforms like **Windows**, **Ubuntu** and **Mac**. 
   
 ### Mechanism  
   
