@@ -1,4 +1,4 @@
-Configuring your android application in order to be detected by the AndroidDBvieweR.  
+Configure your android application in order to be detected by the AndroidDBvieweR.  
   
 ## Step 1  
 
