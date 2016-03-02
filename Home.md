@@ -1,4 +1,4 @@
-## Welcome to the AndroidDBvieweR wiki!  
+## About AndroidDBvieweR!  
   
 Simply, AndroidDBvieweR is a desktop application which helps users to view the sqlite database of an android app. When it's come to viewing the sqlite database of an android app, there are so many applications out there to accomplish that task. But unlike most of those applications, there are two main key features in **AndroidDBvieweR**, which makes your life is lot easier.  
   
