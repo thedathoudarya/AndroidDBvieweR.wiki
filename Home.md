@@ -36,7 +36,7 @@ Build your project.
   
 ### Step 2  
   
-Create a custom `SQLiteOpenHelper` for your app's database operations. (Going to be needed in **step 3**)  
+Create a custom `SQLiteOpenHelper` for your app's database operations, or you can stick to your own custom `SQLiteOpenHelper`. (Going to be needed in **step 3**)  
 
 ```JAVA
     public class DatabaseHelper extends SQLiteOpenHelper {
@@ -110,5 +110,5 @@ Add `INTERNET` permission in `AndroidManifest.xml` file.  And also add your cust
   
 ## FYI  
   
-If you have a trouble establishing Android USB debug connection, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between your computer and android device.
+If you have a trouble establishing Android USB debug connection, there is an application called [PdaNet](http://pdanet.co/) which enables the USB debugger connection between your computer and android device.
   
