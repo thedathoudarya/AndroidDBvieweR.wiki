@@ -1,19 +1,116 @@
-## About AndroidDBvieweR!  
+## About
   
-Simply, AndroidDBvieweR is a desktop application which helps users to view the sqlite database of an android app. When it's come to viewing the sqlite database of an android app, there are so many applications out there to accomplish that task. But unlike most of those applications, there are two main key features in **AndroidDBvieweR**, which makes your life is lot easier.  
+AndroidDBvieweR is a desktop application for monitoring and managing databases of android applications. There are two main features of this application.  
   
-* **"ROOT" NOT NEEDED** - ROOTED android device allows users to view the database of any app installed in that device. Unfortunately, android is not allowing this option for UNROOTED devices. This is the very reason why the AndroidDBvieweR is developed in the first place. AndroidDBvieweR addresses only the apps which are configured for AndroidDBvieweR to be detected. Means, AndroidDBvieweR will not access the databases of certain apps, like downloaded and installed from [PlayStore](https://play.google.com/store), unless it is an app includes the configurations for AndroidDBvieweR.  
+* **No need your device to be ROOTED**  
+* **No need of importing app's database file (Ex: app_database.db)**  
+  
+## How it works  
+  
+AndroidDBvieweR connects with android apps through a socket connection. This socket connection is being established with the help of the **android debugger bridge (adb)**. AndroidDBvieweR won't connect with an android app, unless it is a configured app.  
+  
+## Configuration  
+  
+### Step 1  
+  
+Add following dependencies to your app's `build.gradle` file.  
+  
+**Set gradle dependency from repository,**  
+```GRADLE  
+    dependencies {
+        compile 'com.clough.android.androiddbviewer:androiddbviewer:1.0.0'
+    }  
+```
+**or, add as a java library**  
+  
+  Download **androiddbviewer.jar** from [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/158725/androiddbviewer.zip) and place it in your project's `lib` folder.  
+  
+```GRADLE
+    dependencies {
+        compile files ('lib/androiddbviewer.jar')
+    }  
+```
+Build your project.
+  
+### Step 2  
+  
+Create a custom `SQLiteOpenHelper` for your app's database operations. (Going to be needed in **step 3**)  
 
-* **NO NEED TO IMPORT DATABASE FILE** - After configuring a sqlite database for an android app (Using `SQLiteOpenHelper`) and when that database is being first accessed, app creates a file and saves the database content in it. Most of android database viewing applications asks user to import this file to the application in order to view the database. So, changes being made to the database will save in the file that being imported and user will have to replace the app's database file from that imported file. AndroidDBvieweR has solved this problem so that changes made by the user are directly applying to the app's database.
+```JAVA
+    public class DatabaseHelper extends SQLiteOpenHelper {
+        public DatabaseHelper(Context context) {
+            super(context, "test_db", null, 1);
+        }
+    
+        @Override
+        public void onCreate(SQLiteDatabase db) {
+            // create tables
+        }
+    
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            // drop, alter tables
+        }
+    }  
+```
+## Step 3  
+  
+Create a custom `Application`. Use abstract class `ADBVApplication`, instead of the android `Application`. (a sub class of the android `Application` class) .  
+    
+```JAVA
+    public class CustomApplication extends ADBVApplication {
+        
+        @Override
+        public SQLiteOpenHelper getDataBase() {
+            return new DatabaseHelper(getApplicationContext());
+        }
+        
+    }  
+```
+  
+## Step 4  
+  
+Add `INTERNET` permission in `AndroidManifest.xml` file.  And also add your custom `Application` class name as the value for the `name` attribute in `<application>` tag. The final code should look like this.  
+  
+```XML
+    <?xml version="1.0" encoding="utf-8"?>
+    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="com.clough.android.adbvtestapp">
+    
+        <uses-permission android:name="android.permission.INTERNET" />
+    
+        <application
+            android:name=".CustomApplication"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme">
+            <activity android:name=".MainActivity">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+    
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity>
+        </application>
+    
+    </manifest>  
+```
+## That's all for configuring the android application!  
+  
+Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154943/desktop-application.zip) to download **AndroidDBvieweR.jar** desktop application.
 
-AndroidDBvieweR can create, update, drop and view database tables. Also, can execute custom queries and re-use them from the history. Can run in all major platforms like **Windows**, **Ubuntu** and **Mac**. 
+## Plug & Play
+
+* Connect your device to computer
+* Start **AndroidDBvieweR** desktop application 
+* Launch your app (from device/emulator)
+
+## Make sure,
+
+* You have enabled the **usb debugging** option of the device and,
+* JAVA version of the computer is equal or higher that 1.6
+    
+## FYI  
   
-### Mechanism  
+If you are a windows user and have trouble making debugger bridge between your device and PC, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between the PC and android devices.
   
-AndroidDBvieweR connects with an app(configured) via socket connection. Android debugger bridge (adb) has used to establish the socket connection between the AndroidDBvieweR and android app. Once a socket connection is established, AndroidDBvieweR and android app communicates with each other continuously through background processes.  
-  
-### Third party libraries  
-  
-* [Wagu](https://github.com/thedathoudarya/WAGU-data-in-table-view) - Used to arrange result-data in tabular format
-* [org.json](http://mvnrepository.com/artifact/org.json/json/20140107) - Used to communicate between AndroidDBvieweR and android app, in JSON format
-* [JTattoo](http://www.jtattoo.net/) - Used to set aluminium look and feel for the AndroidDBvieweR  
