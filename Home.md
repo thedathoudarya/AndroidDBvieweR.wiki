@@ -4,6 +4,8 @@ AndroidDBvieweR is a desktop application for monitoring and managing databases o
   
 * **No need your device to be ROOTED**  
 * **No need of importing app's database file (Ex: app_database.db)**  
+
+  Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/158724/AndroidDBvieweR-v1.0.1.zip) to download AndroidDBvieweR desktop application.  
   
 ## How it works  
   
@@ -95,22 +97,18 @@ Add `INTERNET` permission in `AndroidManifest.xml` file.  And also add your cust
     
     </manifest>  
 ```
-## That's all for configuring the android application!  
   
-Click [here](https://github.com/thedathoudarya/AndroidDBvieweR/files/154943/desktop-application.zip) to download **AndroidDBvieweR.jar** desktop application.
-
-## Plug & Play
-
-* Connect your device to computer
-* Start **AndroidDBvieweR** desktop application 
-* Launch your app (from device/emulator)
-
-## Make sure,
-
-* You have enabled the **usb debugging** option of the device and,
-* JAVA version of the computer is equal or higher that 1.6
-    
+## Finalizing  
+  * Connect your device to your computer
+  * Run **AndroidDBvieweR** desktop application
+  * Start your android app  
+  
+## Make sure,  
+  
+* You have enabled the **usb debugging** option of the device and,  
+* JAVA version of the computer is equal or higher that 1.6  
+  
 ## FYI  
   
-If you are a windows user and have trouble making debugger bridge between your device and PC, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between the PC and android devices.
+If you have a trouble establishing Android USB debug connection, there is an application called [PdaNet](http://pdanet.co/) which enables the android debugger bridge connection between your computer and android device.
   
